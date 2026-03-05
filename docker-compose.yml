@@ -1,0 +1,26 @@
+# OCEAN OF DATA — Docker Compose
+# Single-command deployment: docker compose up
+
+services:
+  app:
+    build: .
+    ports:
+      - "${OOD_PORT:-8000}:8000"
+    volumes:
+      - ood-data:/app/backend/data
+    env_file:
+      - .env
+    environment:
+      - OOD_HOST=0.0.0.0
+      - OOD_PORT=8000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  ood-data:
+    driver: local

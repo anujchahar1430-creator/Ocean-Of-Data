@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCEAN OF DATA — See The Truth In Numbers</title>
+  <meta name="description"
+    content="Compare any public dataset across countries, continents, and 124 years of history. Expose myths. Find real causes. All data, one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header id="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">🌊</span>
+          <h1>OCEAN OF DATA</h1>
+        </div>
+        <p class="tagline">See the truth in numbers. 1900–2024.</p>
+        <div id="stats-bar" class="stats-bar"></div>
+      </div>
+    </header>
+
+    <!-- Tutorial Banner -->
+    <section id="tutorial-banner" class="tutorial-banner">
+      <div class="tutorial-inner">
+        <span class="tutorial-icon">📚</span>
+        <div>
+          <strong>New to data analysis?</strong>
+          <span>Learn how to compare datasets and find real causes</span>
+        </div>
+        <button id="btn-start-tutorial" class="btn btn-tutorial">Start Tutorial</button>
+        <button id="btn-dismiss-tutorial" class="btn-dismiss">✕</button>
+      </div>
+    </section>
+
+    <!-- Featured Questions -->
+    <section id="featured-section" class="section">
+      <h2 class="section-title">
+        <span class="section-icon">🔥</span> Featured Questions
+      </h2>
+      <div id="featured-questions" class="featured-grid"></div>
+    </section>
+
+    <!-- Main Analysis Panel -->
+    <section id="analysis-section" class="section">
+      <h2 class="section-title">
+        <span class="section-icon">🔬</span> Build Your Analysis
+      </h2>
+
+      <div class="analysis-panel">
+        <!-- Step 1: Search & Select Indicators -->
+        <div class="panel-step">
+          <div class="step-header">
+            <span class="step-num">1</span>
+            <h3>Choose Datasets</h3>
+          </div>
+          <div class="search-box">
+            <input type="text" id="indicator-search"
+              placeholder="Search: oil consumption, GDP, CO2 emissions, life expectancy..." />
+            <div class="search-filters">
+              <select id="filter-source">
+                <option value="">All Sources</option>
+              </select>
+              <select id="filter-category">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+          </div>
+          <div id="indicator-results" class="indicator-results"></div>
+          <div id="selected-indicators" class="selected-chips"></div>
+        </div>
+
+        <!-- Step 2: Choose Geographic Scope -->
+        <div class="panel-step">
+          <div class="step-header">
+            <span class="step-num">2</span>
+            <h3>Choose Countries / Regions</h3>
+          </div>
+          <div class="geo-controls">
+            <select id="geo-level">
+              <option value="country">Countries</option>
+              <option value="continent">Continents</option>
+              <option value="world">World</option>
+              <option value="state">States / Provinces</option>
+            </select>
+            <select id="geo-continent" class="hidden">
+              <option value="">All Continents</option>
+              <option value="Africa">Africa</option>
+              <option value="Asia">Asia</option>
+              <option value="Europe">Europe</option>
+              <option value="North America">North America</option>
+              <option value="South America">South America</option>
+              <option value="Oceania">Oceania</option>
+            </select>
+            <input type="text" id="geo-search" placeholder="Search countries..." />
+          </div>
+          <div id="entity-results" class="entity-results"></div>
+          <div id="selected-entities" class="selected-chips"></div>
+        </div>
+
+        <!-- Step 3: Time Range -->
+        <div class="panel-step">
+          <div class="step-header">
+            <span class="step-num">3</span>
+            <h3>Time Range</h3>
+          </div>
+          <div class="time-range">
+            <input type="number" id="year-start" value="1960" min="1900" max="2024" />
+            <span class="range-sep">→</span>
+            <input type="number" id="year-end" value="2024" min="1900" max="2024" />
+            <div class="quick-ranges">
+              <button class="btn btn-sm" data-start="1900" data-end="2024">Full (1900–2024)</button>
+              <button class="btn btn-sm" data-start="2000" data-end="2024">21st Century</button>
+              <button class="btn btn-sm" data-start="1990" data-end="2024">Last 35 Years</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analyze Button -->
+        <button id="btn-analyze" class="btn btn-primary btn-analyze" disabled>
+          <span class="btn-icon">📊</span> Analyze & Compare
+        </button>
+      </div>
+    </section>
+
+    <!-- Results / Graph Section -->
+    <section id="results-section" class="section hidden">
+      <div class="results-header">
+        <h2 class="section-title">
+          <span class="section-icon">📈</span> Results
+        </h2>
+        <div class="results-actions">
+          <button id="btn-export-png" class="btn btn-secondary">📸 Export PNG</button>
+          <button id="btn-export-csv" class="btn btn-secondary">📥 Export CSV</button>
+          <button id="btn-correlate" class="btn btn-secondary">📐 Correlation</button>
+          <button id="btn-toggle-trend" class="btn btn-secondary">📏 Trend Lines</button>
+          <button id="btn-save-query" class="btn btn-secondary">💾 Save Query</button>
+          <button id="btn-toggle-chart" class="btn btn-secondary">Toggle Chart</button>
+        </div>
+      </div>
+      <div class="chart-container">
+        <canvas id="comparison-chart"></canvas>
+      </div>
+
+      <!-- Correlation Result Panel -->
+      <div id="correlation-panel" class="correlation-panel hidden">
+        <div class="correlation-header">
+          <h3>📐 Correlation Analysis</h3>
+          <button id="btn-close-correlation" class="btn-dismiss">✕</button>
+        </div>
+        <div id="correlation-content"></div>
+      </div>
+
+      <div id="data-sources-panel" class="sources-panel"></div>
+    </section>
+
+    <!-- Saved Queries Gallery -->
+    <section id="queries-section" class="section">
+      <h2 class="section-title">
+        <span class="section-icon">🌍</span> Community Analyses
+      </h2>
+      <div id="saved-queries" class="queries-grid"></div>
+    </section>
+
+    <!-- Tutorial Modal -->
+    <div id="tutorial-modal" class="modal hidden">
+      <div class="modal-content">
+        <button id="btn-close-tutorial" class="modal-close">✕</button>
+        <div id="tutorial-content"></div>
+        <div class="tutorial-nav">
+          <button id="btn-prev-tutorial" class="btn btn-secondary">← Previous</button>
+          <span id="tutorial-progress"></span>
+          <button id="btn-next-tutorial" class="btn btn-primary">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save Query Modal -->
+    <div id="save-modal" class="modal hidden">
+      <div class="modal-content modal-sm">
+        <button id="btn-close-save" class="modal-close">✕</button>
+        <h3>Save Your Analysis</h3>
+        <input type="text" id="save-title" placeholder="Give your analysis a title..." class="modal-input" />
+        <textarea id="save-description" placeholder="Describe what you found..." class="modal-input"></textarea>
+        <label class="checkbox-label">
+          <input type="checkbox" id="save-public" checked />
+          Share publicly (help others learn from your analysis)
+        </label>
+        <button id="btn-confirm-save" class="btn btn-primary">💾 Save</button>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Footer -->
+    <footer>
+      <p>OCEAN OF DATA — Open source data analysis platform</p>
+      <p class="footer-links">
+        <a href="https://github.com" target="_blank">GitHub</a> ·
+        <a href="#" id="link-sources">Data Sources</a> ·
+        <a href="#" id="link-donate">☕ Donate</a>
+      </p>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
